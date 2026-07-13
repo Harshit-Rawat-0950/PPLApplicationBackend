@@ -30,10 +30,11 @@ class NearMissController(
 
     @PostMapping("/submit", consumes = ["multipart/form-data"])
     fun submitNearMiss(
-        @RequestPart("nearMiss") dto: NearMissDto,
+        @RequestPart("nearMiss") nearMissJson: String,
         @RequestPart("photo", required = false) photo: MultipartFile?
     ): ResponseEntity<Any> {
         return try {
+            val dto = objectMapper.readValue(nearMissJson, NearMissDto::class.java)
             var photoUrl: String? = null
 
             if (photo != null && !photo.isEmpty) {
@@ -59,7 +60,7 @@ class NearMissController(
             ResponseEntity.ok().build()
         } catch (e: Exception) {
             e.printStackTrace()
-            ResponseEntity.internalServerError().body("Failed to save near miss: \${e.message}")
+            ResponseEntity.internalServerError().body("Failed to save near miss: ${e.message}")
         }
     }
 
