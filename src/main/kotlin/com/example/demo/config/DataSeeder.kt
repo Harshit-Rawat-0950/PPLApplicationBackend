@@ -12,20 +12,19 @@ class DataSeeder {
 
     @Bean
     fun initDatabase(userRepository: UserRepository, passwordEncoder: PasswordEncoder) = CommandLineRunner {
-        if (userRepository.count() == 0L) {
-            val user1 = User(
-                username = "admin",
-                passwordHash = passwordEncoder.encode("admin123")!!,
-                employeeId = "EID-1042",
-                role = "ADMIN"
+        if (userRepository.findByUsername("ramesh").isEmpty) {
+            val users = listOf(
+                User(name = "Rajesh Sharma", username = "rajesh", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1050", role = "OPERATIONS_HEAD"),
+                User(name = "Vikram Singh", username = "vikram", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1051", role = "OPERATIONS_HEAD"),
+                User(name = "B B pani", username = "bbpani", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1052", role = "OPERATIONS_HEAD"),
+                User(name = "Mani Kumar", username = "mani", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1060", role = "MAINTENANCE_HEAD"),
+                User(name = "Anita Desai", username = "anita", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1061", role = "MAINTENANCE_HEAD"),
+                User(name = "Ramesh Patel", username = "ramesh", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1070", role = "WORKER"),
+                User(name = "Suresh Reddy", username = "suresh", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1071", role = "WORKER"),
+                User(name = "Amit Verma", username = "amit", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1080", role = "OPERATOR"),
+                User(name = "Neha Gupta", username = "neha", passwordHash = passwordEncoder.encode("password123")!!, employeeId = "EID-1081", role = "OPERATOR")
             )
-            val user2 = User(
-                username = "operator",
-                passwordHash = passwordEncoder.encode("operator123")!!,
-                employeeId = "EID-1043",
-                role = "OPERATOR"
-            )
-            userRepository.saveAll(listOf(user1, user2))
+            userRepository.saveAll(users)
             println("Dummy users created!")
         }
     }

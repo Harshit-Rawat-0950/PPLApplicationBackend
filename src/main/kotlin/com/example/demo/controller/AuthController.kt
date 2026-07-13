@@ -28,6 +28,7 @@ class AuthController(
                     LoginResponse(
                         token = token,
                         userId = user.employeeId,
+                        name = user.name,
                         role = user.role
                     )
                 )

@@ -9,6 +9,9 @@ data class User(
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
 
+    @Column(nullable = false, columnDefinition = "varchar(255) default 'Unknown'")
+    val name: String,
+
     @Column(unique = true, nullable = false)
     val username: String,
 

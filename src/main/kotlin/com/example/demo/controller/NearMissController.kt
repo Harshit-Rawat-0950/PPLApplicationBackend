@@ -48,6 +48,7 @@ class NearMissController(
                 title = dto.title,
                 description = dto.description,
                 plantArea = dto.plantArea,
+                type = dto.type,
                 criticality = dto.criticality,
                 probability = dto.probability,
                 riskScore = dto.riskScore,
